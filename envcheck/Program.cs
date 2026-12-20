@@ -1,4 +1,6 @@
-﻿namespace envcheck 
+﻿using envcheck.Models;
+
+namespace envcheck 
 { 
     class Program
     {
@@ -14,8 +16,21 @@
                 Console.Error.WriteLine($"error: file not found: {args[0]}");
                 return 2;
             }
-            var filteredEnvFile = FileReader.ReadFile(args[0]);
-            Console.WriteLine($"{filteredEnvFile.EnvLineEntries.Count} entries parsed");
+            try
+            {
+                var file = FileReader.ReadFile(args[0]);
+                var envFile = EnvParser.ParseEnv(file);
+                Console.WriteLine($"{envFile.Entries.Count} entries parsed");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return 2;
+            }
+            catch (IOException)
+            {
+                return 2;
+            }
+            
             return 0;
         }
     }
