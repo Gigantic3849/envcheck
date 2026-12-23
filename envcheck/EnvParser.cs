@@ -11,7 +11,6 @@ namespace envcheck
 
         public static EnvFile ParseEnv(string[] file)
         {
-            int lineCount = 0;
             var envFile = new EnvFile();
             foreach (var line in file)
             {
