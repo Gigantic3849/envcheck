@@ -21,7 +21,7 @@ namespace envcheck
                 var m = LinePattern.Match(line);
 
                 if (!m.Success) {
-                    envFile.AddEntry(trimmed, null);
+                    envFile.AddEntry(null, trimmed);
                     int currentLine = envFile.GetCount();
                     envFile.AddWarning("Warning malformed line");
                     continue; }  
