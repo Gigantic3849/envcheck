@@ -15,19 +15,22 @@ namespace envcheck
             var envFile = new EnvFile();
             foreach (var line in file)
             {
-                lineCount++;
                 string trimmed = line.Trim();
                 if (trimmed.Length == 0) continue;
                 if (trimmed.StartsWith("#")) continue;
 
                 var m = LinePattern.Match(line);
 
-                if (!m.Success) { continue; }  // malformed -> warning 
+                if (!m.Success) {
+                    envFile.AddEntry(trimmed, null);
+                    int currentLine = envFile.GetCount();
+                    envFile.AddWarning("Warning malformed line");
+                    continue; }  
 
                 string key = m.Groups["key"].Value;
                 string value = m.Groups["value"].Value.Trim();
 
-                envFile.AddEntry(key, value, lineCount);
+                envFile.AddEntry(key, value);
             }
             return envFile;
         }

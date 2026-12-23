@@ -13,10 +13,16 @@ namespace envcheck.Models
         private readonly List<EnvDataEntry> _entries = new();
         public IReadOnlyList<EnvDataEntry> Entries => _entries;
         private int Count { get; set; } = 0;
-        public void AddEntry(string name, string value, int Line)
+        private readonly List<ParsedWarning> _warnings = new();
+        public IReadOnlyList<ParsedWarning> Warnings => _warnings;
+        public void AddEntry(string? key, string? value)
         {
-            _entries.Add(new EnvDataEntry { Name = name, Value = value, LineNumber = Line });
+            _entries.Add(new EnvDataEntry { Key = key, Value = value, LineNumber = Count });
             Count++;
+        }
+        public void AddWarning(string message)
+        {
+            _warnings.Add(new ParsedWarning { LineNumber = Count, Message = $"{message} at line: {Count}" });
         }
         public int GetCount() => Count;
 
