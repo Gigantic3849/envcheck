@@ -11,6 +11,8 @@ namespace envcheck.Enums
         Missing,
         Extra,
         Changed,
-        Empty
+        Empty,
+        Duplicate,
+        Sensitive
     }
 }

@@ -1,6 +1,4 @@
-﻿using envcheck.Models;
-
-namespace envcheck 
+﻿namespace envcheck 
 { 
     class Program
     {

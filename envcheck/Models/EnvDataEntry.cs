@@ -11,7 +11,7 @@ namespace envcheck.Models
         public string? Key { get; init; }
         public string Value { get; init; } = "";
         public int LineNumber { get; init; } = 0;
-        public bool isComment { get; set; } = false;
-        public bool isMalformed { get; init; } = false;
+        public bool IsComment { get; set; } = false;
+        public bool IsMalformed => Key == null ;
     }
 }
