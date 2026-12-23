@@ -10,13 +10,15 @@ namespace envcheck.Models
     internal class EnvFile
     {
         public string Name { get; init; }
-        private List<EnvDataEntry> _entries { get; } = new();
+        private readonly List<EnvDataEntry> _entries = new();
         public IReadOnlyList<EnvDataEntry> Entries => _entries;
-        public int Count { get; set; } = 0;
-        
+        private int Count { get; set; } = 0;
         public void AddEntry(string name, string value, int Line)
         {
             _entries.Add(new EnvDataEntry { Name = name, Value = value, LineNumber = Line });
+            Count++;
         }
+        public int GetCount() => Count;
+
     }
 }
