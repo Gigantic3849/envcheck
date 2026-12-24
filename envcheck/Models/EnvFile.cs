@@ -15,6 +15,7 @@ namespace envcheck.Models
 
         public void AddEntry(string? key, string value, bool isComment = false, bool isBlank = false)
         {
+            Count++;
             _entries.Add(new EnvDataEntry
             {
                 Key = key,
@@ -23,7 +24,6 @@ namespace envcheck.Models
                 IsComment = isComment,
                 IsBlank = isBlank
             });
-            Count++;
         }
         public void AddFinding(string key, int lineNumber, Severity severity, Category category, string? detail = null)
         {

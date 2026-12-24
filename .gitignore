@@ -86,3 +86,7 @@ Desktop.ini
 *.dll
 *.xml
 *.pdb
+*.png
+*.props
+*.targets
+*.p7s
