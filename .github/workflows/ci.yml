@@ -1,11 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - run: dotnet restore
-      - run: dotnet build --no-restore --configuration Release
-      - run: dotnet test --no-build --configuration Release --verbosity normal
+
+      - name: Restore
+        run: dotnet restore envcheck/envcheck.sln
+
+      - name: Build
+        run: dotnet build envcheck/envcheck.sln --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test envcheck/envcheck.sln --no-build --configuration Release --verbosity normal
