@@ -1,4 +1,5 @@
-﻿using envcheck.Models;
+﻿using envcheck.Enums;
+using envcheck.Models;
 using System.Text.RegularExpressions;
 
 namespace envcheck
@@ -10,15 +11,22 @@ namespace envcheck
             @"^\s*(?<key>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?<value>.*)$",
             RegexOptions.Compiled);
 
-        public static EnvFile ParseEnv(string[] file)
+        public static EnvFile ParseEnv(string[] file, string filePath)
         {
-            var envFile = new EnvFile();
-
+            var envFile = new EnvFile{ Name = Path.GetFileName(filePath) };
             foreach (var line in file)
             {
                 string trimmed = line.Trim();
-                if (trimmed.Length == 0) continue;
-                if (trimmed.StartsWith("#")) continue;
+                if (trimmed.Length == 0) 
+                { 
+                    envFile.AddEntry(null, "", isBlank: true);
+                    continue;
+                }
+                if (trimmed.StartsWith("#")) 
+                {
+                    envFile.AddEntry(null, trimmed, isComment: true);
+                    continue;
+                }
 
                 var m = LinePattern.Match(line);
                 if (!m.Success)
@@ -28,17 +36,17 @@ namespace envcheck
                       : trimmed.StartsWith('=') ? "missing key (left side empty)"
                       : "invalid key format";
 
-                    envFile.AddWarning(reason);
                     envFile.AddEntry(null, trimmed);
+                    envFile.AddFinding("", envFile.GetCount(), Severity.Warning, Category.Malformed, reason);
                     continue;
                 }
 
                 string rawValue = m.Groups["value"].Value.Trim();
 
                 if (rawValue.Length == 0)
-                {
-                    envFile.AddWarning("missing value (KEY=)");
+                {                   
                     envFile.AddEntry(null, trimmed);
+                    envFile.AddFinding("", envFile.GetCount(), Severity.Warning, Category.Malformed, "missing value (KEY=)");
                     continue;
                 }
 

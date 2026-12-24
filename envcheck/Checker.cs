@@ -20,11 +20,13 @@ namespace envcheck
 
         public static void Check(EnvFile file)
         {
-            var validEntries = file.Entries.Where(e => !e.IsMalformed).ToList();
+            var validEntries = file.Entries
+                .Where(e => !e.IsComment && !e.IsBlank && !e.IsMalformed)
+                .ToList();
 
             if (validEntries.Count == 0)
             {
-                file.AddFinding("", 0, Severity.Error, Category.Empty, "file has no entries");
+                file.AddFinding("", 0, Severity.Error, Category.Empty, "file has no valid entries");
                 return;
             }
 

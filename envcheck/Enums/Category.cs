@@ -7,6 +7,7 @@
         Changed,
         Empty,
         Duplicate,
-        Sensitive
+        Sensitive,
+        Malformed
     }
 }
