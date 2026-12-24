@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
-
-namespace envcheck.Models
+﻿namespace envcheck.Models
 {
     internal class CheckReport
     {
