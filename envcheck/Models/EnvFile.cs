@@ -1,9 +1,4 @@
 ﻿using envcheck.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace envcheck.Models
 {
@@ -13,11 +8,11 @@ namespace envcheck.Models
         public string Name { get; init; }
         private readonly List<EnvDataEntry> _entries = new();
         public IReadOnlyList<EnvDataEntry> Entries => _entries;
-        private int Count { get; set; } = 0;
         private readonly List<ParsedWarning> _warnings = new();
         public IReadOnlyList<ParsedWarning> Warnings => _warnings;
         private readonly List<Finding> _findings = new();
         public IReadOnlyList<Finding> Findings => _findings;
+        private int Count { get; set; } = 0;
         public void AddEntry(string? key, string? value)
         {
             _entries.Add(new EnvDataEntry { Key = key, Value = value, LineNumber = Count });

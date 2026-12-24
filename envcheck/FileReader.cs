@@ -1,5 +1,4 @@
-﻿
-namespace envcheck
+﻿namespace envcheck
 {
     internal class FileReader
     {
