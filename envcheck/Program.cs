@@ -19,6 +19,7 @@
                 var file = FileReader.ReadFile(args[0]);
                 var envFile = EnvParser.ParseEnv(file);
                 Console.WriteLine($"{envFile.Entries.Count} entries parsed");
+                Checker.Check(envFile);
             }
             catch (UnauthorizedAccessException ex)
             {

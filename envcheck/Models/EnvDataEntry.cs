@@ -6,6 +6,6 @@
         public string Value { get; init; } = "";
         public int LineNumber { get; init; } = 0;
         public bool IsComment { get; set; } = false;
-        public bool IsMalformed => Key == null ;
+        public bool IsMalformed => Key == null;
     }
 }
