@@ -81,3 +81,8 @@ Desktop.ini
 *.tmp
 *.bak
 *.swp
+
+# Test / tooling artifacts
+*.dll
+*.xml
+*.pdb
