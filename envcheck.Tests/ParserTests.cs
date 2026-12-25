@@ -1,7 +1,5 @@
 using envcheck;
 using envcheck.Enums;
-using envcheck.Models;
-using Xunit;
 
 public class ParserTests
 {

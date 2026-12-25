@@ -45,7 +45,7 @@ public class ComparerTests
     public void Missing_UsesTemplateLineNumber()
     {
         var actual = EnvParser.ParseEnv(new[] { "A=1" }, "a.env");
-        var template = EnvParser.ParseEnv(new[] { "A=1", "", "B=2" }, "t.env");  // B on line 3
+        var template = EnvParser.ParseEnv(new[] { "A=1", "", "B=2" }, "t.env"); 
         Comparer.Compare(actual, template);
         Assert.Equal(3, actual.Findings.Single(f => f.Category == Category.Missing && f.Key == "B").LineNumber);
     }
